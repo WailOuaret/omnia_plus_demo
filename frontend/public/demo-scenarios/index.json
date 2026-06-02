@@ -1,0 +1,131 @@
+{
+  "nodeLimit": 100,
+  "edgeLimit": 200,
+  "samplingLimit": 600,
+  "sampleProportion": 0.8,
+  "sources": {
+    "codexM": "https://github.com/tsafavi/codex (codex-m)",
+    "fb15k237": "https://github.com/villmow/datasets_knowledge_embedding (FB15k-237)",
+    "wn18rr": "https://github.com/villmow/datasets_knowledge_embedding (WN18RR/original)"
+  },
+  "datasets": {
+    "codexM": {
+      "file": "outputs\\omnia-100node-results\\codexM_100node.json",
+      "sessionId": "c21d40785bfd",
+      "runtimeSec": 28.56,
+      "overview": {
+        "nodes": 26,
+        "edges": 25
+      },
+      "guided": {
+        "nodes": 27,
+        "edges": 27,
+        "clusters": 20,
+        "candidates": 1
+      },
+      "pipelineSummary": {
+        "known_triples": 480,
+        "reference_triples": 600,
+        "completed_triples": 500,
+        "accepted_additions": 20,
+        "rejected_candidates": 1,
+        "unresolved_candidates": 0,
+        "recovered_true_missing": 0,
+        "novel_not_in_reference": 20,
+        "total": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "uncertain": 0,
+        "corrected": 0,
+        "llm_overridden": 0,
+        "not_enough_evidence": 0,
+        "feedback_total": 0,
+        "user_accepted": 0,
+        "user_rejected": 0,
+        "user_uncertain": 0,
+        "user_corrected": 0,
+        "agreement_rate": 0.0
+      }
+    },
+    "fb15k237": {
+      "file": "outputs\\omnia-100node-results\\fb15k237_100node.json",
+      "sessionId": "94652ed0156c",
+      "runtimeSec": 4.21,
+      "overview": {
+        "nodes": 18,
+        "edges": 17
+      },
+      "guided": {
+        "nodes": 4,
+        "edges": 4,
+        "clusters": 20,
+        "candidates": 1
+      },
+      "pipelineSummary": {
+        "known_triples": 480,
+        "reference_triples": 600,
+        "completed_triples": 480,
+        "accepted_additions": 0,
+        "rejected_candidates": 1,
+        "unresolved_candidates": 0,
+        "recovered_true_missing": 0,
+        "novel_not_in_reference": 0,
+        "total": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "uncertain": 0,
+        "corrected": 0,
+        "llm_overridden": 0,
+        "not_enough_evidence": 0,
+        "feedback_total": 0,
+        "user_accepted": 0,
+        "user_rejected": 0,
+        "user_uncertain": 0,
+        "user_corrected": 0,
+        "agreement_rate": 0.0
+      }
+    },
+    "wn18rr": {
+      "file": "outputs\\omnia-100node-results\\wn18rr_100node.json",
+      "sessionId": "a8608afb6fca",
+      "runtimeSec": 0.52,
+      "overview": {
+        "nodes": 4,
+        "edges": 3
+      },
+      "guided": {
+        "nodes": 4,
+        "edges": 3,
+        "clusters": 13,
+        "candidates": 0
+      },
+      "pipelineSummary": {
+        "known_triples": 480,
+        "reference_triples": 600,
+        "completed_triples": 480,
+        "accepted_additions": 0,
+        "rejected_candidates": 0,
+        "unresolved_candidates": 0,
+        "recovered_true_missing": 0,
+        "novel_not_in_reference": 0,
+        "total": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "uncertain": 0,
+        "corrected": 0,
+        "llm_overridden": 0,
+        "not_enough_evidence": 0,
+        "feedback_total": 0,
+        "user_accepted": 0,
+        "user_rejected": 0,
+        "user_uncertain": 0,
+        "user_corrected": 0,
+        "agreement_rate": 0.0
+      }
+    }
+  },
+  "covidFact": {
+    "file": "frontend/public/demo-scenarios/covidFact_static_demo.json",
+    "note": "Static guided scenario only (no live KG backend converter)."
+  }
+}
