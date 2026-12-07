@@ -1,40 +1,71 @@
-# OMNIA+ Interactive Demo
+# OMNIA+
 
-OMNIA+ is the interactive frontend for the OMNIA+ system, which extends the [OMNIA](https://github.com/fieng94/OMNIA) framework for knowledge graph completion with an interactive validation interface. The demo lets you walk through generated candidate relations, inspect structural and semantic validation evidence, and refine the knowledge graph through direct feedback—without running the full pipeline in the browser.
+OMNIA+ is an interactive demonstration system for knowledge graph completion and feedback-driven refinement. The interface supports the exploration of missing candidate triples, structural filtering, semantic validation, and interactive review.
 
-## Live demo
+## Demonstration
 
-https://omnia-demo-phi.vercel.app/paper-demo
+The online demonstration is available at:
 
-## Demo workflow
+https://omnia-plus-demo-lac.vercel.app/paper-demo
 
-**Candidate Generation.** Explore missing relations by entity or relation type. Known triples appear as solid edges; generated candidates as dashed edges so you can see what the system proposed and how it connects to the neighborhood.
+## Overview
 
-**Structural Validation.** Inspect TransE embedding scores and whether each candidate passed or was removed by structural filtering. The graph and inspector stay tied to the candidate you selected in the previous step.
+The interface supports two demonstration scenarios:
 
-**Semantic Validation.** When the prepared scenario includes LLM output, review the verdict and rationale for whether the proposed relation is plausible in context.
+1. Exploration and validation of missing candidate triples, including candidates in sparse knowledge graphs.
+2. Knowledge graph refinement through user feedback.
 
-**Graph Refinement.** Accept, Reject, mark Uncertain, or Correct each candidate. The graph edge styling and summary statistics update in real time as you record decisions.
+The demonstration uses precomputed experimental results served through a separate API. User review decisions modify the reviewed knowledge graph without changing the original benchmark dataset. Recorded embedding adaptation experiments are presented separately.
 
-## Running locally
+## Installation
+
+Requirements:
+
+- Node.js 20 or newer
+- npm 10 or newer
+
+Install the dependencies:
 
 ```bash
-cd frontend
-npm install
+npm ci
+```
+
+Optional local configuration is documented in `.env.example`. An empty `VITE_API_BASE_URL` uses same-origin `/api` requests. In development, Vite proxies `/api` to a local archive service. In the hosted demonstration, Vercel rewrites `/api` to the public demonstration API.
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:5173/paper-demo
+For the interactive ICDE workspace against a local archive service:
 
-## Tech stack
+```bash
+# terminal 1 — archive API (from the separate research/backend checkout)
+# python scripts/run_archive_server.py --port 8012
 
-React 18 and TypeScript, Vite, Tailwind CSS, React Flow for graph layout, deployed on Vercel.
+# terminal 2
+set OMNIA_API_TARGET=http://127.0.0.1:8012
+npm run dev
+```
 
-## Data
+Build the interface for production:
 
-The demo runs from prepared JSON scenario files under `frontend/public/demo-scenarios/`. Those files encode OMNIA pipeline outputs for CoDEx-M, FB15K-237, WN18RR, and a COVID-Fact example. The interface is fully interactive and does not require a live backend.
+```bash
+npm run build
+```
 
-## Related
+## Main routes
 
-- OMNIA framework: https://github.com/fieng94/OMNIA
-- CoDEx dataset: https://github.com/tsafavi/codex
+- `/paper-demo` — cover page and Get Started entry
+- `/icde?icde=1` — interactive demonstration workspace
+
+## Repository scope
+
+This repository contains the source code of the OMNIA+ demonstration interface. The research implementation, model checkpoints, experimental datasets, and backend infrastructure are maintained separately.
+
+Access to the demonstration's experimental results requires the configured API service.
+
+## Paper
+
+Paper details will be added once they are approved for public disclosure.

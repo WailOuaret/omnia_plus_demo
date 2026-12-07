@@ -1,0 +1,2389 @@
+{
+  "datasetId": "wn18rr",
+  "sampleId": "omnia_wn18rr",
+  "sessionId": "a8608afb6fca",
+  "recommendedMode": "triple-rag",
+  "limits": {
+    "nodes": 100,
+    "edges": 200
+  },
+  "samplingLimit": 600,
+  "paperStats": {
+    "entities": 40943,
+    "relations": 11,
+    "triples": 93003
+  },
+  "session": {
+    "dataset_name": "WN18RR",
+    "holdout_mode": true,
+    "sample_proportion": 0.8,
+    "diagnostics": {
+      "row_count": 93003,
+      "column_count": 3,
+      "columns": [
+        "Head",
+        "Relation",
+        "Tail"
+      ],
+      "guessed_mapping": {
+        "Head": "Head",
+        "Relation": "Relation",
+        "Tail": "Tail"
+      },
+      "preview_rows": [
+        {
+          "Head": "00260881",
+          "Relation": "_hypernym",
+          "Tail": "00260622"
+        },
+        {
+          "Head": "01332730",
+          "Relation": "_derivationally_related_form",
+          "Tail": "03122748"
+        },
+        {
+          "Head": "06066555",
+          "Relation": "_derivationally_related_form",
+          "Tail": "00645415"
+        },
+        {
+          "Head": "09322930",
+          "Relation": "_instance_hypernym",
+          "Tail": "09360122"
+        },
+        {
+          "Head": "07193596",
+          "Relation": "_derivationally_related_form",
+          "Tail": "00784342"
+        },
+        {
+          "Head": "01768969",
+          "Relation": "_derivationally_related_form",
+          "Tail": "02636811"
+        },
+        {
+          "Head": "01455754",
+          "Relation": "_hypernym",
+          "Tail": "01974062"
+        },
+        {
+          "Head": "07554856",
+          "Relation": "_hypernym",
+          "Tail": "07553301"
+        }
+      ],
+      "duplicate_rows": 0,
+      "malformed_rows": 0,
+      "dropped_malformed_rows": 0,
+      "dropped_duplicates": 0,
+      "triple_count": 93003,
+      "entity_count": 40943,
+      "relation_count": 11,
+      "benchmark_splits": {
+        "train": 86835,
+        "dev": 3034,
+        "test": 3134
+      },
+      "benchmark_source": "datasets_knowledge_embedding",
+      "sample_id": "omnia_wn18rr",
+      "dataset_repo_path": null
+    },
+    "warnings": [
+      "Sampling mode enabled: pipeline runs on 600 of 93003 triples.",
+      "Large dataset detected. Graph visualization will be sampled, and pipeline runtimes may increase.",
+      "Real dataset opened in focus-first mode: pipeline sampled to 600 triples."
+    ],
+    "known_triples": 480,
+    "missing_triples": 120
+  },
+  "pipeline": {
+    "steps": [
+      {
+        "name": "kg_loaded",
+        "status": "completed",
+        "runtime_sec": null,
+        "input_count": 93003,
+        "output_count": 480,
+        "explanation": "The dataset was canonicalized to Head / Relation / Tail and prepared for the OMNIA pipeline.",
+        "error": null,
+        "updated_at": "2026-05-29T17:14:32.255715+00:00"
+      },
+      {
+        "name": "sparsity_analysis",
+        "status": "pending",
+        "runtime_sec": null,
+        "input_count": null,
+        "output_count": null,
+        "explanation": null,
+        "error": null,
+        "updated_at": "2026-05-29T17:14:32.255688+00:00"
+      },
+      {
+        "name": "relation_tail_clustering",
+        "status": "pending",
+        "runtime_sec": null,
+        "input_count": null,
+        "output_count": null,
+        "explanation": null,
+        "error": null,
+        "updated_at": "2026-05-29T17:14:32.255690+00:00"
+      },
+      {
+        "name": "candidate_generation",
+        "status": "completed",
+        "runtime_sec": 0.07333799998741597,
+        "input_count": 480,
+        "output_count": 0,
+        "explanation": "Candidates are propagated across relation-tail clusters, deduplicated, and compared against the known graph.",
+        "error": null,
+        "updated_at": "2026-05-29T17:14:32.329710+00:00"
+      },
+      {
+        "name": "transe_filtering",
+        "status": "pending",
+        "runtime_sec": null,
+        "input_count": null,
+        "output_count": null,
+        "explanation": null,
+        "error": null,
+        "updated_at": "2026-05-29T17:14:32.255694+00:00"
+      },
+      {
+        "name": "llm_validation",
+        "status": "completed",
+        "runtime_sec": 0.0,
+        "input_count": 0,
+        "output_count": 0,
+        "explanation": "Candidates are validated by the LLM with zero-shot, context, or RAG prompts while exposing prompts, context, and raw responses.",
+        "error": null,
+        "updated_at": "2026-05-29T17:14:32.346301+00:00"
+      },
+      {
+        "name": "completed_kg",
+        "status": "completed",
+        "runtime_sec": null,
+        "input_count": 480,
+        "output_count": 480,
+        "explanation": "Accepted candidates are merged back into the known KG so the audience can inspect the completed graph and its diff.",
+        "error": null,
+        "updated_at": "2026-05-29T17:14:32.358494+00:00"
+      }
+    ],
+    "summary": {
+      "known_triples": 480,
+      "reference_triples": 600,
+      "completed_triples": 480,
+      "accepted_additions": 0,
+      "rejected_candidates": 0,
+      "unresolved_candidates": 0,
+      "recovered_true_missing": 0,
+      "novel_not_in_reference": 0,
+      "total": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "uncertain": 0,
+      "corrected": 0,
+      "llm_overridden": 0,
+      "not_enough_evidence": 0,
+      "feedback_total": 0,
+      "user_accepted": 0,
+      "user_rejected": 0,
+      "user_uncertain": 0,
+      "user_corrected": 0,
+      "agreement_rate": 0.0
+    }
+  },
+  "candidateGeneration": {
+    "summary": {
+      "generated_count": 29,
+      "duplicate_existing_count": 29,
+      "filter_queue_count": 0,
+      "true_missing_count": 0,
+      "false_candidate_count": 29
+    },
+    "candidates": [
+      {
+        "Head": "09860415",
+        "Relation": "_hypernym",
+        "Tail": "00007846",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-1"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 00007846"
+        ],
+        "source_heads": [
+          "09860415",
+          "10052843",
+          "10635788"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-1",
+          "cluster_key": "_hypernym -> 00007846",
+          "source_heads": [
+            "09860415",
+            "10052843",
+            "10635788"
+          ],
+          "source_triples": [
+            {
+              "Head": "09860415",
+              "Relation": "_hypernym",
+              "Tail": "00007846"
+            },
+            {
+              "Head": "10052843",
+              "Relation": "_hypernym",
+              "Tail": "00007846"
+            },
+            {
+              "Head": "10635788",
+              "Relation": "_hypernym",
+              "Tail": "00007846"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "09860415",
+            "Relation": "_hypernym",
+            "Tail": "00007846"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "f0e7e09a704cffa5",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "09860415",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "00007846"
+      },
+      {
+        "Head": "10052843",
+        "Relation": "_hypernym",
+        "Tail": "00007846",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-1"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 00007846"
+        ],
+        "source_heads": [
+          "09860415",
+          "10052843",
+          "10635788"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-1",
+          "cluster_key": "_hypernym -> 00007846",
+          "source_heads": [
+            "09860415",
+            "10052843",
+            "10635788"
+          ],
+          "source_triples": [
+            {
+              "Head": "09860415",
+              "Relation": "_hypernym",
+              "Tail": "00007846"
+            },
+            {
+              "Head": "10052843",
+              "Relation": "_hypernym",
+              "Tail": "00007846"
+            },
+            {
+              "Head": "10635788",
+              "Relation": "_hypernym",
+              "Tail": "00007846"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "10052843",
+            "Relation": "_hypernym",
+            "Tail": "00007846"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "30c3132f589f56fc",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "10052843",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "00007846"
+      },
+      {
+        "Head": "10635788",
+        "Relation": "_hypernym",
+        "Tail": "00007846",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-1"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 00007846"
+        ],
+        "source_heads": [
+          "09860415",
+          "10052843",
+          "10635788"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-1",
+          "cluster_key": "_hypernym -> 00007846",
+          "source_heads": [
+            "09860415",
+            "10052843",
+            "10635788"
+          ],
+          "source_triples": [
+            {
+              "Head": "09860415",
+              "Relation": "_hypernym",
+              "Tail": "00007846"
+            },
+            {
+              "Head": "10052843",
+              "Relation": "_hypernym",
+              "Tail": "00007846"
+            },
+            {
+              "Head": "10635788",
+              "Relation": "_hypernym",
+              "Tail": "00007846"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "10635788",
+            "Relation": "_hypernym",
+            "Tail": "00007846"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "6405d0332100eefd",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "10635788",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "00007846"
+      },
+      {
+        "Head": "00276214",
+        "Relation": "_hypernym",
+        "Tail": "00276373",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-2"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 00276373"
+        ],
+        "source_heads": [
+          "00276214",
+          "01472807"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-2",
+          "cluster_key": "_hypernym -> 00276373",
+          "source_heads": [
+            "00276214",
+            "01472807"
+          ],
+          "source_triples": [
+            {
+              "Head": "00276214",
+              "Relation": "_hypernym",
+              "Tail": "00276373"
+            },
+            {
+              "Head": "01472807",
+              "Relation": "_hypernym",
+              "Tail": "00276373"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "00276214",
+            "Relation": "_hypernym",
+            "Tail": "00276373"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "d6f62208cb8c17cc",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "00276214",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "00276373"
+      },
+      {
+        "Head": "01472807",
+        "Relation": "_hypernym",
+        "Tail": "00276373",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-2"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 00276373"
+        ],
+        "source_heads": [
+          "00276214",
+          "01472807"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-2",
+          "cluster_key": "_hypernym -> 00276373",
+          "source_heads": [
+            "00276214",
+            "01472807"
+          ],
+          "source_triples": [
+            {
+              "Head": "00276214",
+              "Relation": "_hypernym",
+              "Tail": "00276373"
+            },
+            {
+              "Head": "01472807",
+              "Relation": "_hypernym",
+              "Tail": "00276373"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "01472807",
+            "Relation": "_hypernym",
+            "Tail": "00276373"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "70cb5214d9873f52",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "01472807",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "00276373"
+      },
+      {
+        "Head": "01494188",
+        "Relation": "_hypernym",
+        "Tail": "01429349",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-3"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 01429349"
+        ],
+        "source_heads": [
+          "01494188",
+          "02544754",
+          "02573918"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-3",
+          "cluster_key": "_hypernym -> 01429349",
+          "source_heads": [
+            "01494188",
+            "02544754",
+            "02573918"
+          ],
+          "source_triples": [
+            {
+              "Head": "01494188",
+              "Relation": "_hypernym",
+              "Tail": "01429349"
+            },
+            {
+              "Head": "02544754",
+              "Relation": "_hypernym",
+              "Tail": "01429349"
+            },
+            {
+              "Head": "02573918",
+              "Relation": "_hypernym",
+              "Tail": "01429349"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "01494188",
+            "Relation": "_hypernym",
+            "Tail": "01429349"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "aa21a55e3bbcdc17",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "01494188",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "01429349"
+      },
+      {
+        "Head": "02544754",
+        "Relation": "_hypernym",
+        "Tail": "01429349",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-3"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 01429349"
+        ],
+        "source_heads": [
+          "01494188",
+          "02544754",
+          "02573918"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-3",
+          "cluster_key": "_hypernym -> 01429349",
+          "source_heads": [
+            "01494188",
+            "02544754",
+            "02573918"
+          ],
+          "source_triples": [
+            {
+              "Head": "01494188",
+              "Relation": "_hypernym",
+              "Tail": "01429349"
+            },
+            {
+              "Head": "02544754",
+              "Relation": "_hypernym",
+              "Tail": "01429349"
+            },
+            {
+              "Head": "02573918",
+              "Relation": "_hypernym",
+              "Tail": "01429349"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "02544754",
+            "Relation": "_hypernym",
+            "Tail": "01429349"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "913831ed7824e97d",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "02544754",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "01429349"
+      },
+      {
+        "Head": "02573918",
+        "Relation": "_hypernym",
+        "Tail": "01429349",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-3"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 01429349"
+        ],
+        "source_heads": [
+          "01494188",
+          "02544754",
+          "02573918"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-3",
+          "cluster_key": "_hypernym -> 01429349",
+          "source_heads": [
+            "01494188",
+            "02544754",
+            "02573918"
+          ],
+          "source_triples": [
+            {
+              "Head": "01494188",
+              "Relation": "_hypernym",
+              "Tail": "01429349"
+            },
+            {
+              "Head": "02544754",
+              "Relation": "_hypernym",
+              "Tail": "01429349"
+            },
+            {
+              "Head": "02573918",
+              "Relation": "_hypernym",
+              "Tail": "01429349"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "02573918",
+            "Relation": "_hypernym",
+            "Tail": "01429349"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "01aea67ee738512d",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "02573918",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "01429349"
+      },
+      {
+        "Head": "04802198",
+        "Relation": "_hypernym",
+        "Tail": "04723816",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-4"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 04723816"
+        ],
+        "source_heads": [
+          "04802198",
+          "04846770"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-4",
+          "cluster_key": "_hypernym -> 04723816",
+          "source_heads": [
+            "04802198",
+            "04846770"
+          ],
+          "source_triples": [
+            {
+              "Head": "04802198",
+              "Relation": "_hypernym",
+              "Tail": "04723816"
+            },
+            {
+              "Head": "04846770",
+              "Relation": "_hypernym",
+              "Tail": "04723816"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "04802198",
+            "Relation": "_hypernym",
+            "Tail": "04723816"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "9df5e32afc96ac3c",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "04802198",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "04723816"
+      },
+      {
+        "Head": "04846770",
+        "Relation": "_hypernym",
+        "Tail": "04723816",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-4"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 04723816"
+        ],
+        "source_heads": [
+          "04802198",
+          "04846770"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-4",
+          "cluster_key": "_hypernym -> 04723816",
+          "source_heads": [
+            "04802198",
+            "04846770"
+          ],
+          "source_triples": [
+            {
+              "Head": "04802198",
+              "Relation": "_hypernym",
+              "Tail": "04723816"
+            },
+            {
+              "Head": "04846770",
+              "Relation": "_hypernym",
+              "Tail": "04723816"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "04846770",
+            "Relation": "_hypernym",
+            "Tail": "04723816"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "f1e5844dbd38d960",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "04846770",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "04723816"
+      },
+      {
+        "Head": "11853191",
+        "Relation": "_hypernym",
+        "Tail": "11573660",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-5"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 11573660"
+        ],
+        "source_heads": [
+          "11853191",
+          "11858406"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-5",
+          "cluster_key": "_hypernym -> 11573660",
+          "source_heads": [
+            "11853191",
+            "11858406"
+          ],
+          "source_triples": [
+            {
+              "Head": "11853191",
+              "Relation": "_hypernym",
+              "Tail": "11573660"
+            },
+            {
+              "Head": "11858406",
+              "Relation": "_hypernym",
+              "Tail": "11573660"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "11853191",
+            "Relation": "_hypernym",
+            "Tail": "11573660"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "b35e6d0264610952",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "11853191",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "11573660"
+      },
+      {
+        "Head": "11858406",
+        "Relation": "_hypernym",
+        "Tail": "11573660",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-5"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 11573660"
+        ],
+        "source_heads": [
+          "11853191",
+          "11858406"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-5",
+          "cluster_key": "_hypernym -> 11573660",
+          "source_heads": [
+            "11853191",
+            "11858406"
+          ],
+          "source_triples": [
+            {
+              "Head": "11853191",
+              "Relation": "_hypernym",
+              "Tail": "11573660"
+            },
+            {
+              "Head": "11858406",
+              "Relation": "_hypernym",
+              "Tail": "11573660"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "11858406",
+            "Relation": "_hypernym",
+            "Tail": "11573660"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "fd6501fa581b7dd1",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "11858406",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "11573660"
+      },
+      {
+        "Head": "12853901",
+        "Relation": "_hypernym",
+        "Tail": "11579418",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-6"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 11579418"
+        ],
+        "source_heads": [
+          "12853901",
+          "12861751"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-6",
+          "cluster_key": "_hypernym -> 11579418",
+          "source_heads": [
+            "12853901",
+            "12861751"
+          ],
+          "source_triples": [
+            {
+              "Head": "12853901",
+              "Relation": "_hypernym",
+              "Tail": "11579418"
+            },
+            {
+              "Head": "12861751",
+              "Relation": "_hypernym",
+              "Tail": "11579418"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "12853901",
+            "Relation": "_hypernym",
+            "Tail": "11579418"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "a633e6fdebe9739d",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "12853901",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "11579418"
+      },
+      {
+        "Head": "12861751",
+        "Relation": "_hypernym",
+        "Tail": "11579418",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-6"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 11579418"
+        ],
+        "source_heads": [
+          "12853901",
+          "12861751"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-6",
+          "cluster_key": "_hypernym -> 11579418",
+          "source_heads": [
+            "12853901",
+            "12861751"
+          ],
+          "source_triples": [
+            {
+              "Head": "12853901",
+              "Relation": "_hypernym",
+              "Tail": "11579418"
+            },
+            {
+              "Head": "12861751",
+              "Relation": "_hypernym",
+              "Tail": "11579418"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "12861751",
+            "Relation": "_hypernym",
+            "Tail": "11579418"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "f2e9bab3a4e5b6f4",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "12861751",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "11579418"
+      },
+      {
+        "Head": "12577000",
+        "Relation": "_hypernym",
+        "Tail": "11585340",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-7"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 11585340"
+        ],
+        "source_heads": [
+          "12577000",
+          "12707040"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-7",
+          "cluster_key": "_hypernym -> 11585340",
+          "source_heads": [
+            "12577000",
+            "12707040"
+          ],
+          "source_triples": [
+            {
+              "Head": "12577000",
+              "Relation": "_hypernym",
+              "Tail": "11585340"
+            },
+            {
+              "Head": "12707040",
+              "Relation": "_hypernym",
+              "Tail": "11585340"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "12577000",
+            "Relation": "_hypernym",
+            "Tail": "11585340"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "87201f2edb3908de",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "12577000",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "11585340"
+      },
+      {
+        "Head": "12707040",
+        "Relation": "_hypernym",
+        "Tail": "11585340",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-7"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 11585340"
+        ],
+        "source_heads": [
+          "12577000",
+          "12707040"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-7",
+          "cluster_key": "_hypernym -> 11585340",
+          "source_heads": [
+            "12577000",
+            "12707040"
+          ],
+          "source_triples": [
+            {
+              "Head": "12577000",
+              "Relation": "_hypernym",
+              "Tail": "11585340"
+            },
+            {
+              "Head": "12707040",
+              "Relation": "_hypernym",
+              "Tail": "11585340"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "12707040",
+            "Relation": "_hypernym",
+            "Tail": "11585340"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "3f34d879201a2e30",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "12707040",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "11585340"
+      },
+      {
+        "Head": "12533190",
+        "Relation": "_hypernym",
+        "Tail": "12205694",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-8"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 12205694"
+        ],
+        "source_heads": [
+          "12533190",
+          "12940609"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-8",
+          "cluster_key": "_hypernym -> 12205694",
+          "source_heads": [
+            "12533190",
+            "12940609"
+          ],
+          "source_triples": [
+            {
+              "Head": "12533190",
+              "Relation": "_hypernym",
+              "Tail": "12205694"
+            },
+            {
+              "Head": "12940609",
+              "Relation": "_hypernym",
+              "Tail": "12205694"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "12533190",
+            "Relation": "_hypernym",
+            "Tail": "12205694"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "e1c4bead7e6c9401",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "12533190",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "12205694"
+      },
+      {
+        "Head": "12940609",
+        "Relation": "_hypernym",
+        "Tail": "12205694",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-8"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 12205694"
+        ],
+        "source_heads": [
+          "12533190",
+          "12940609"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-8",
+          "cluster_key": "_hypernym -> 12205694",
+          "source_heads": [
+            "12533190",
+            "12940609"
+          ],
+          "source_triples": [
+            {
+              "Head": "12533190",
+              "Relation": "_hypernym",
+              "Tail": "12205694"
+            },
+            {
+              "Head": "12940609",
+              "Relation": "_hypernym",
+              "Tail": "12205694"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "12940609",
+            "Relation": "_hypernym",
+            "Tail": "12205694"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "fdc0f95a939bce24",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "12940609",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "12205694"
+      },
+      {
+        "Head": "12330891",
+        "Relation": "_hypernym",
+        "Tail": "13104059",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-9"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 13104059"
+        ],
+        "source_heads": [
+          "12330891",
+          "12551173"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-9",
+          "cluster_key": "_hypernym -> 13104059",
+          "source_heads": [
+            "12330891",
+            "12551173"
+          ],
+          "source_triples": [
+            {
+              "Head": "12330891",
+              "Relation": "_hypernym",
+              "Tail": "13104059"
+            },
+            {
+              "Head": "12551173",
+              "Relation": "_hypernym",
+              "Tail": "13104059"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "12330891",
+            "Relation": "_hypernym",
+            "Tail": "13104059"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "cb8e69f00b619eba",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "12330891",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "13104059"
+      },
+      {
+        "Head": "12551173",
+        "Relation": "_hypernym",
+        "Tail": "13104059",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-9"
+        ],
+        "cluster_keys": [
+          "_hypernym -> 13104059"
+        ],
+        "source_heads": [
+          "12330891",
+          "12551173"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-9",
+          "cluster_key": "_hypernym -> 13104059",
+          "source_heads": [
+            "12330891",
+            "12551173"
+          ],
+          "source_triples": [
+            {
+              "Head": "12330891",
+              "Relation": "_hypernym",
+              "Tail": "13104059"
+            },
+            {
+              "Head": "12551173",
+              "Relation": "_hypernym",
+              "Tail": "13104059"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "12551173",
+            "Relation": "_hypernym",
+            "Tail": "13104059"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "18cff4dd283eca2e",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "12551173",
+        "DisplayRelation": "hypernym",
+        "DisplayTail": "13104059"
+      },
+      {
+        "Head": "08762823",
+        "Relation": "_instance_hypernym",
+        "Tail": "08633957",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-10"
+        ],
+        "cluster_keys": [
+          "_instance_hypernym -> 08633957"
+        ],
+        "source_heads": [
+          "08762823",
+          "08766667"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-10",
+          "cluster_key": "_instance_hypernym -> 08633957",
+          "source_heads": [
+            "08762823",
+            "08766667"
+          ],
+          "source_triples": [
+            {
+              "Head": "08762823",
+              "Relation": "_instance_hypernym",
+              "Tail": "08633957"
+            },
+            {
+              "Head": "08766667",
+              "Relation": "_instance_hypernym",
+              "Tail": "08633957"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "08762823",
+            "Relation": "_instance_hypernym",
+            "Tail": "08633957"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "e6b8a07d7489ba9b",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "08762823",
+        "DisplayRelation": "instance hypernym",
+        "DisplayTail": "08633957"
+      },
+      {
+        "Head": "08766667",
+        "Relation": "_instance_hypernym",
+        "Tail": "08633957",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-10"
+        ],
+        "cluster_keys": [
+          "_instance_hypernym -> 08633957"
+        ],
+        "source_heads": [
+          "08762823",
+          "08766667"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-10",
+          "cluster_key": "_instance_hypernym -> 08633957",
+          "source_heads": [
+            "08762823",
+            "08766667"
+          ],
+          "source_triples": [
+            {
+              "Head": "08762823",
+              "Relation": "_instance_hypernym",
+              "Tail": "08633957"
+            },
+            {
+              "Head": "08766667",
+              "Relation": "_instance_hypernym",
+              "Tail": "08633957"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "08766667",
+            "Relation": "_instance_hypernym",
+            "Tail": "08633957"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "03d7fb3c970d10b3",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "08766667",
+        "DisplayRelation": "instance hypernym",
+        "DisplayTail": "08633957"
+      },
+      {
+        "Head": "00131090",
+        "Relation": "_synset_domain_topic_of",
+        "Tail": "00471613",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-11"
+        ],
+        "cluster_keys": [
+          "_synset_domain_topic_of -> 00471613"
+        ],
+        "source_heads": [
+          "00131090",
+          "10568200"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-11",
+          "cluster_key": "_synset_domain_topic_of -> 00471613",
+          "source_heads": [
+            "00131090",
+            "10568200"
+          ],
+          "source_triples": [
+            {
+              "Head": "00131090",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "00471613"
+            },
+            {
+              "Head": "10568200",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "00471613"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "00131090",
+            "Relation": "_synset_domain_topic_of",
+            "Tail": "00471613"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "7673d9e081ec6490",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "00131090",
+        "DisplayRelation": "synset domain topic of",
+        "DisplayTail": "00471613"
+      },
+      {
+        "Head": "10568200",
+        "Relation": "_synset_domain_topic_of",
+        "Tail": "00471613",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-11"
+        ],
+        "cluster_keys": [
+          "_synset_domain_topic_of -> 00471613"
+        ],
+        "source_heads": [
+          "00131090",
+          "10568200"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-11",
+          "cluster_key": "_synset_domain_topic_of -> 00471613",
+          "source_heads": [
+            "00131090",
+            "10568200"
+          ],
+          "source_triples": [
+            {
+              "Head": "00131090",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "00471613"
+            },
+            {
+              "Head": "10568200",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "00471613"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "10568200",
+            "Relation": "_synset_domain_topic_of",
+            "Tail": "00471613"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "6bee79a7f5dfe05c",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "10568200",
+        "DisplayRelation": "synset domain topic of",
+        "DisplayTail": "00471613"
+      },
+      {
+        "Head": "08128159",
+        "Relation": "_synset_domain_topic_of",
+        "Tail": "08199025",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-12"
+        ],
+        "cluster_keys": [
+          "_synset_domain_topic_of -> 08199025"
+        ],
+        "source_heads": [
+          "08128159",
+          "08595054",
+          "09917214"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-12",
+          "cluster_key": "_synset_domain_topic_of -> 08199025",
+          "source_heads": [
+            "08128159",
+            "08595054",
+            "09917214"
+          ],
+          "source_triples": [
+            {
+              "Head": "08128159",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "08199025"
+            },
+            {
+              "Head": "08595054",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "08199025"
+            },
+            {
+              "Head": "09917214",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "08199025"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "08128159",
+            "Relation": "_synset_domain_topic_of",
+            "Tail": "08199025"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "2a5d9c483a504d87",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "08128159",
+        "DisplayRelation": "synset domain topic of",
+        "DisplayTail": "08199025"
+      },
+      {
+        "Head": "08595054",
+        "Relation": "_synset_domain_topic_of",
+        "Tail": "08199025",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-12"
+        ],
+        "cluster_keys": [
+          "_synset_domain_topic_of -> 08199025"
+        ],
+        "source_heads": [
+          "08128159",
+          "08595054",
+          "09917214"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-12",
+          "cluster_key": "_synset_domain_topic_of -> 08199025",
+          "source_heads": [
+            "08128159",
+            "08595054",
+            "09917214"
+          ],
+          "source_triples": [
+            {
+              "Head": "08128159",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "08199025"
+            },
+            {
+              "Head": "08595054",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "08199025"
+            },
+            {
+              "Head": "09917214",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "08199025"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "08595054",
+            "Relation": "_synset_domain_topic_of",
+            "Tail": "08199025"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "13912ad585a2f0f7",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "08595054",
+        "DisplayRelation": "synset domain topic of",
+        "DisplayTail": "08199025"
+      },
+      {
+        "Head": "09917214",
+        "Relation": "_synset_domain_topic_of",
+        "Tail": "08199025",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-12"
+        ],
+        "cluster_keys": [
+          "_synset_domain_topic_of -> 08199025"
+        ],
+        "source_heads": [
+          "08128159",
+          "08595054",
+          "09917214"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-12",
+          "cluster_key": "_synset_domain_topic_of -> 08199025",
+          "source_heads": [
+            "08128159",
+            "08595054",
+            "09917214"
+          ],
+          "source_triples": [
+            {
+              "Head": "08128159",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "08199025"
+            },
+            {
+              "Head": "08595054",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "08199025"
+            },
+            {
+              "Head": "09917214",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "08199025"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "09917214",
+            "Relation": "_synset_domain_topic_of",
+            "Tail": "08199025"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "bab2f79e33041444",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "09917214",
+        "DisplayRelation": "synset domain topic of",
+        "DisplayTail": "08199025"
+      },
+      {
+        "Head": "01016626",
+        "Relation": "_synset_domain_topic_of",
+        "Tail": "08441203",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-13"
+        ],
+        "cluster_keys": [
+          "_synset_domain_topic_of -> 08441203"
+        ],
+        "source_heads": [
+          "01016626",
+          "06765887"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-13",
+          "cluster_key": "_synset_domain_topic_of -> 08441203",
+          "source_heads": [
+            "01016626",
+            "06765887"
+          ],
+          "source_triples": [
+            {
+              "Head": "01016626",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "08441203"
+            },
+            {
+              "Head": "06765887",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "08441203"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "01016626",
+            "Relation": "_synset_domain_topic_of",
+            "Tail": "08441203"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "41e4edd9d75f237f",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "01016626",
+        "DisplayRelation": "synset domain topic of",
+        "DisplayTail": "08441203"
+      },
+      {
+        "Head": "06765887",
+        "Relation": "_synset_domain_topic_of",
+        "Tail": "08441203",
+        "status_duplicate_existing": true,
+        "cluster_ids": [
+          "cluster-13"
+        ],
+        "cluster_keys": [
+          "_synset_domain_topic_of -> 08441203"
+        ],
+        "source_heads": [
+          "01016626",
+          "06765887"
+        ],
+        "provenance": {
+          "cluster_id": "cluster-13",
+          "cluster_key": "_synset_domain_topic_of -> 08441203",
+          "source_heads": [
+            "01016626",
+            "06765887"
+          ],
+          "source_triples": [
+            {
+              "Head": "01016626",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "08441203"
+            },
+            {
+              "Head": "06765887",
+              "Relation": "_synset_domain_topic_of",
+              "Tail": "08441203"
+            }
+          ],
+          "generated_candidate": {
+            "Head": "06765887",
+            "Relation": "_synset_domain_topic_of",
+            "Tail": "08441203"
+          }
+        },
+        "rationale": "Already present in the known graph; kept to show the relation-tail propagation path.",
+        "candidate_id": "c0c38a75855723df",
+        "Missing": 0,
+        "status": "duplicate existing",
+        "status_filtered_out": false,
+        "status_sent_to_llm": false,
+        "status_accepted": false,
+        "status_rejected": false,
+        "status_unresolved": false,
+        "DisplayHead": "06765887",
+        "DisplayRelation": "synset domain topic of",
+        "DisplayTail": "08441203"
+      }
+    ]
+  },
+  "filtering": {
+    "enabled": true,
+    "metadata": {},
+    "threshold": null,
+    "accepted_count": 0,
+    "rejected_count": 0,
+    "candidates": []
+  },
+  "llmValidation": {
+    "mode": "triples",
+    "strategy": "rag",
+    "strategy_label": "RAG",
+    "top_k": 2,
+    "model_name": "mistral",
+    "is_mock": false,
+    "summary": {
+      "accepted": 0,
+      "rejected": 0,
+      "unresolved": 0
+    },
+    "runtime_sec": 0.0,
+    "ollama": {
+      "available": true,
+      "model_present": true,
+      "models": [
+        "mistral:latest"
+      ]
+    },
+    "candidates": []
+  },
+  "overviewSlice": {
+    "slice_id": "a8608afb6fca:overview",
+    "mode": "overview",
+    "label": "KG overview (4 nodes)",
+    "source": "backend_session",
+    "dataset_id": "wn18rr",
+    "selected_cluster": null,
+    "selected_candidate": null,
+    "clusters": [],
+    "candidates": [],
+    "nodes": [
+      {
+        "id": "09917214",
+        "label": "09917214",
+        "type": "entity",
+        "source": "backend_session",
+        "role": "context",
+        "cluster_id": null
+      },
+      {
+        "id": "08595054",
+        "label": "08595054",
+        "type": "entity",
+        "source": "backend_session",
+        "role": "context",
+        "cluster_id": null
+      },
+      {
+        "id": "08199025",
+        "label": "08199025",
+        "type": "entity",
+        "source": "backend_session",
+        "role": "anchor",
+        "cluster_id": null
+      },
+      {
+        "id": "08128159",
+        "label": "08128159",
+        "type": "entity",
+        "source": "backend_session",
+        "role": "context",
+        "cluster_id": null
+      }
+    ],
+    "edges": [
+      {
+        "id": "08128159|_synset_domain_topic_of|08199025|known|known",
+        "source": "08128159",
+        "target": "08199025",
+        "label": "_synset_domain_topic_of",
+        "status": "known",
+        "provenance": "original",
+        "candidate_id": null,
+        "role": "context"
+      },
+      {
+        "id": "08595054|_synset_domain_topic_of|08199025|known|known",
+        "source": "08595054",
+        "target": "08199025",
+        "label": "_synset_domain_topic_of",
+        "status": "known",
+        "provenance": "original",
+        "candidate_id": null,
+        "role": "context"
+      },
+      {
+        "id": "09917214|_synset_domain_topic_of|08199025|known|known",
+        "source": "09917214",
+        "target": "08199025",
+        "label": "_synset_domain_topic_of",
+        "status": "known",
+        "provenance": "original",
+        "candidate_id": null,
+        "role": "context"
+      }
+    ],
+    "stats": {
+      "nodes": 4,
+      "edges": 3,
+      "triples": 3,
+      "candidates": 0,
+      "clusters": 0,
+      "nodes_visible": 4,
+      "edges_visible": 3
+    },
+    "explanation": {
+      "overview": true,
+      "anchor": "08199025"
+    },
+    "data_available": true,
+    "warnings": []
+  },
+  "guidedSlice": {
+    "slice_id": "a8608afb6fca:omnia:cluster-1:4n:3e",
+    "mode": "omnia_demo",
+    "label": "Cluster-centred slice: 4 core nodes + 0 context",
+    "source": "backend_session",
+    "dataset_id": "wn18rr",
+    "selected_cluster": {
+      "cluster_id": "cluster-1",
+      "shared_relation": "_hypernym",
+      "shared_tail": "00007846",
+      "members": [
+        "09860415",
+        "10052843",
+        "10635788"
+      ],
+      "size": 3,
+      "candidate_count": 0,
+      "_index": 0,
+      "cluster_key": "(_hypernym, 00007846)"
+    },
+    "selected_candidate": null,
+    "clusters": [
+      {
+        "cluster_id": "cluster-1",
+        "shared_relation": "_hypernym",
+        "shared_tail": "00007846",
+        "members": [
+          "09860415",
+          "10052843",
+          "10635788"
+        ],
+        "size": 3,
+        "candidate_count": 0,
+        "selected": true
+      },
+      {
+        "cluster_id": "cluster-2",
+        "shared_relation": "_hypernym",
+        "shared_tail": "00276373",
+        "members": [
+          "00276214",
+          "01472807"
+        ],
+        "size": 2,
+        "candidate_count": 0,
+        "selected": false
+      },
+      {
+        "cluster_id": "cluster-3",
+        "shared_relation": "_hypernym",
+        "shared_tail": "01429349",
+        "members": [
+          "01494188",
+          "02544754",
+          "02573918"
+        ],
+        "size": 3,
+        "candidate_count": 0,
+        "selected": false
+      },
+      {
+        "cluster_id": "cluster-4",
+        "shared_relation": "_hypernym",
+        "shared_tail": "04723816",
+        "members": [
+          "04802198",
+          "04846770"
+        ],
+        "size": 2,
+        "candidate_count": 0,
+        "selected": false
+      },
+      {
+        "cluster_id": "cluster-5",
+        "shared_relation": "_hypernym",
+        "shared_tail": "11573660",
+        "members": [
+          "11853191",
+          "11858406"
+        ],
+        "size": 2,
+        "candidate_count": 0,
+        "selected": false
+      },
+      {
+        "cluster_id": "cluster-6",
+        "shared_relation": "_hypernym",
+        "shared_tail": "11579418",
+        "members": [
+          "12853901",
+          "12861751"
+        ],
+        "size": 2,
+        "candidate_count": 0,
+        "selected": false
+      },
+      {
+        "cluster_id": "cluster-7",
+        "shared_relation": "_hypernym",
+        "shared_tail": "11585340",
+        "members": [
+          "12577000",
+          "12707040"
+        ],
+        "size": 2,
+        "candidate_count": 0,
+        "selected": false
+      },
+      {
+        "cluster_id": "cluster-8",
+        "shared_relation": "_hypernym",
+        "shared_tail": "12205694",
+        "members": [
+          "12533190",
+          "12940609"
+        ],
+        "size": 2,
+        "candidate_count": 0,
+        "selected": false
+      },
+      {
+        "cluster_id": "cluster-9",
+        "shared_relation": "_hypernym",
+        "shared_tail": "13104059",
+        "members": [
+          "12330891",
+          "12551173"
+        ],
+        "size": 2,
+        "candidate_count": 0,
+        "selected": false
+      },
+      {
+        "cluster_id": "cluster-10",
+        "shared_relation": "_instance_hypernym",
+        "shared_tail": "08633957",
+        "members": [
+          "08762823",
+          "08766667"
+        ],
+        "size": 2,
+        "candidate_count": 0,
+        "selected": false
+      },
+      {
+        "cluster_id": "cluster-11",
+        "shared_relation": "_synset_domain_topic_of",
+        "shared_tail": "00471613",
+        "members": [
+          "00131090",
+          "10568200"
+        ],
+        "size": 2,
+        "candidate_count": 0,
+        "selected": false
+      },
+      {
+        "cluster_id": "cluster-12",
+        "shared_relation": "_synset_domain_topic_of",
+        "shared_tail": "08199025",
+        "members": [
+          "08128159",
+          "08595054",
+          "09917214"
+        ],
+        "size": 3,
+        "candidate_count": 0,
+        "selected": false
+      },
+      {
+        "cluster_id": "cluster-13",
+        "shared_relation": "_synset_domain_topic_of",
+        "shared_tail": "08441203",
+        "members": [
+          "01016626",
+          "06765887"
+        ],
+        "size": 2,
+        "candidate_count": 0,
+        "selected": false
+      }
+    ],
+    "candidates": [],
+    "nodes": [
+      {
+        "id": "00007846",
+        "label": "00007846",
+        "type": "entity",
+        "source": "backend_session",
+        "role": "shared_tail",
+        "cluster_id": "cluster-1"
+      },
+      {
+        "id": "10052843",
+        "label": "10052843",
+        "type": "entity",
+        "source": "backend_session",
+        "role": "cluster_member",
+        "cluster_id": "cluster-1"
+      },
+      {
+        "id": "10635788",
+        "label": "10635788",
+        "type": "entity",
+        "source": "backend_session",
+        "role": "cluster_member",
+        "cluster_id": "cluster-1"
+      },
+      {
+        "id": "09860415",
+        "label": "09860415",
+        "type": "entity",
+        "source": "backend_session",
+        "role": "cluster_member",
+        "cluster_id": "cluster-1"
+      }
+    ],
+    "edges": [
+      {
+        "id": "10635788|_hypernym|00007846|known|known",
+        "source": "10635788",
+        "target": "00007846",
+        "label": "_hypernym",
+        "status": "known",
+        "provenance": "original",
+        "candidate_id": null,
+        "role": "cluster_key"
+      },
+      {
+        "id": "10052843|_hypernym|00007846|known|known",
+        "source": "10052843",
+        "target": "00007846",
+        "label": "_hypernym",
+        "status": "known",
+        "provenance": "original",
+        "candidate_id": null,
+        "role": "cluster_key"
+      },
+      {
+        "id": "09860415|_hypernym|00007846|known|known",
+        "source": "09860415",
+        "target": "00007846",
+        "label": "_hypernym",
+        "status": "known",
+        "provenance": "original",
+        "candidate_id": null,
+        "role": "cluster_key"
+      }
+    ],
+    "stats": {
+      "nodes": 4,
+      "edges": 3,
+      "triples": 480,
+      "candidates": 0,
+      "clusters": 13,
+      "nodes_visible": 4,
+      "edges_visible": 3,
+      "cluster_members": 3,
+      "generated_candidates": 0,
+      "context_nodes": 0,
+      "limits_applied": false,
+      "expand_context": true
+    },
+    "explanation": {
+      "cluster_key": "(relation, tail)",
+      "generation_rule": "Hk x Pk",
+      "filtering_available": false,
+      "llm_available": false,
+      "shared_relation": "_hypernym",
+      "shared_tail": "00007846"
+    },
+    "data_available": true,
+    "warnings": []
+  },
+  "clusters": [
+    {
+      "cluster_id": "cluster-1",
+      "shared_relation": "_hypernym",
+      "shared_tail": "00007846",
+      "members": [
+        "09860415",
+        "10052843",
+        "10635788"
+      ],
+      "size": 3,
+      "candidate_count": 0,
+      "selected": true
+    },
+    {
+      "cluster_id": "cluster-2",
+      "shared_relation": "_hypernym",
+      "shared_tail": "00276373",
+      "members": [
+        "00276214",
+        "01472807"
+      ],
+      "size": 2,
+      "candidate_count": 0,
+      "selected": false
+    },
+    {
+      "cluster_id": "cluster-3",
+      "shared_relation": "_hypernym",
+      "shared_tail": "01429349",
+      "members": [
+        "01494188",
+        "02544754",
+        "02573918"
+      ],
+      "size": 3,
+      "candidate_count": 0,
+      "selected": false
+    },
+    {
+      "cluster_id": "cluster-4",
+      "shared_relation": "_hypernym",
+      "shared_tail": "04723816",
+      "members": [
+        "04802198",
+        "04846770"
+      ],
+      "size": 2,
+      "candidate_count": 0,
+      "selected": false
+    },
+    {
+      "cluster_id": "cluster-5",
+      "shared_relation": "_hypernym",
+      "shared_tail": "11573660",
+      "members": [
+        "11853191",
+        "11858406"
+      ],
+      "size": 2,
+      "candidate_count": 0,
+      "selected": false
+    },
+    {
+      "cluster_id": "cluster-6",
+      "shared_relation": "_hypernym",
+      "shared_tail": "11579418",
+      "members": [
+        "12853901",
+        "12861751"
+      ],
+      "size": 2,
+      "candidate_count": 0,
+      "selected": false
+    },
+    {
+      "cluster_id": "cluster-7",
+      "shared_relation": "_hypernym",
+      "shared_tail": "11585340",
+      "members": [
+        "12577000",
+        "12707040"
+      ],
+      "size": 2,
+      "candidate_count": 0,
+      "selected": false
+    },
+    {
+      "cluster_id": "cluster-8",
+      "shared_relation": "_hypernym",
+      "shared_tail": "12205694",
+      "members": [
+        "12533190",
+        "12940609"
+      ],
+      "size": 2,
+      "candidate_count": 0,
+      "selected": false
+    },
+    {
+      "cluster_id": "cluster-9",
+      "shared_relation": "_hypernym",
+      "shared_tail": "13104059",
+      "members": [
+        "12330891",
+        "12551173"
+      ],
+      "size": 2,
+      "candidate_count": 0,
+      "selected": false
+    },
+    {
+      "cluster_id": "cluster-10",
+      "shared_relation": "_instance_hypernym",
+      "shared_tail": "08633957",
+      "members": [
+        "08762823",
+        "08766667"
+      ],
+      "size": 2,
+      "candidate_count": 0,
+      "selected": false
+    },
+    {
+      "cluster_id": "cluster-11",
+      "shared_relation": "_synset_domain_topic_of",
+      "shared_tail": "00471613",
+      "members": [
+        "00131090",
+        "10568200"
+      ],
+      "size": 2,
+      "candidate_count": 0,
+      "selected": false
+    },
+    {
+      "cluster_id": "cluster-12",
+      "shared_relation": "_synset_domain_topic_of",
+      "shared_tail": "08199025",
+      "members": [
+        "08128159",
+        "08595054",
+        "09917214"
+      ],
+      "size": 3,
+      "candidate_count": 0,
+      "selected": false
+    },
+    {
+      "cluster_id": "cluster-13",
+      "shared_relation": "_synset_domain_topic_of",
+      "shared_tail": "08441203",
+      "members": [
+        "01016626",
+        "06765887"
+      ],
+      "size": 2,
+      "candidate_count": 0,
+      "selected": false
+    }
+  ],
+  "candidates": [],
+  "selectedCluster": {
+    "cluster_id": "cluster-1",
+    "shared_relation": "_hypernym",
+    "shared_tail": "00007846",
+    "members": [
+      "09860415",
+      "10052843",
+      "10635788"
+    ],
+    "size": 3,
+    "candidate_count": 0,
+    "_index": 0,
+    "cluster_key": "(_hypernym, 00007846)"
+  },
+  "selectedCandidate": null,
+  "explanation": {
+    "cluster_key": "(relation, tail)",
+    "generation_rule": "Hk x Pk",
+    "filtering_available": false,
+    "llm_available": false,
+    "shared_relation": "_hypernym",
+    "shared_tail": "00007846"
+  },
+  "runtimeSec": 0.52
+}
