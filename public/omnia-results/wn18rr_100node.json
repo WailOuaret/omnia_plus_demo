@@ -85,7 +85,7 @@
       },
       "benchmark_source": "datasets_knowledge_embedding",
       "sample_id": "omnia_wn18rr",
-      "dataset_repo_path": null
+      "dataset_repo_path": ""
     },
     "warnings": [
       "Sampling mode enabled: pipeline runs on 1500 of 93003 triples.",
