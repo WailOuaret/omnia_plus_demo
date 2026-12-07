@@ -69,3 +69,8 @@ Access to the demonstration's experimental results requires the configured API s
 ## Paper
 
 Paper details will be added once they are approved for public disclosure.
+
+## Structural assessments
+
+The live demo serves precomputed TransE distances for OMNIA+ V1 top-200 on nine datasets (supplementary campaign over the historical archive). Missing assessments are skipped in the workflow; original candidate ranks are unchanged.
+
